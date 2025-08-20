@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareFlow – Patient Care Dashboard</title>
+    <!--
+      The CareFlow single‑page application is designed to be responsive and
+      accessible.  It utilises a mobile‑first layout and progressively
+      enhances the interface for larger screens.  Styles live in
+      style.css and interactivity is provided by script.js.
+    -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!--
+      Side navigation menu.  On wider screens this is fixed to the left.
+      On small screens it becomes hidden behind a hamburger button.
+    -->
+    <nav id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h1>CareFlow</h1>
+        <button id="closeSidebarBtn" class="close-sidebar" aria-label="Close sidebar">
+          ×
+        </button>
+      </div>
+      <ul class="nav-list">
+        <li class="nav-item active"><span class="icon">🏠</span><span>Dashboard</span></li>
+        <li class="nav-item"><span class="icon">👥</span><span>Patients</span></li>
+        <li class="nav-item"><span class="icon">📅</span><span>Appointments</span></li>
+        <li class="nav-item"><span class="icon">📊</span><span>Reports</span></li>
+        <li class="nav-item"><span class="icon">⚙️</span><span>Settings</span></li>
+      </ul>
+    </nav>
+
+    <!-- Top bar contains hamburger menu on small screens and search form -->
+    <header class="topbar">
+      <button id="openSidebarBtn" class="menu-button" aria-label="Open menu">
+        ☰
+      </button>
+      <div class="search-container">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search patients…"
+          aria-label="Search patients"
+        />
+      </div>
+    </header>
+
+    <main class="main" id="mainContent">
+      <!-- Summary cards -->
+      <section class="cards">
+        <div class="card">
+          <h2 id="totalPatients">0</h2>
+          <p>Total Patients</p>
+        </div>
+        <div class="card">
+          <h2 id="activeCarePlans">0</h2>
+          <p>Active Care Plans</p>
+        </div>
+        <div class="card">
+          <h2 id="upcomingAppointments">0</h2>
+          <p>Upcoming Appointments</p>
+        </div>
+      </section>
+
+      <!-- Patient list and actions -->
+      <section class="patients-section">
+        <div class="patients-header">
+          <h2>Patient List</h2>
+          <button id="addPatientBtn" class="primary-btn">+ Add Patient</button>
+        </div>
+        <table class="patients-table" id="patientsTable" aria-label="Patient list">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Condition</th>
+              <th>Admission Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Rows will be inserted dynamically via JavaScript -->
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- Modal for adding new patient -->
+    <div class="modal hidden" id="patientModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-content">
+        <h2 id="modalTitle">Add New Patient</h2>
+        <form id="patientForm">
+          <label>
+            Name
+            <input type="text" id="patientName" required />
+          </label>
+          <label>
+            Age
+            <input type="number" id="patientAge" min="0" required />
+          </label>
+          <label>
+            Condition
+            <input type="text" id="patientCondition" required />
+          </label>
+          <label>
+            Admission Date
+            <input type="date" id="patientDate" required />
+          </label>
+          <div class="modal-actions">
+            <button type="submit" class="primary-btn">Save</button>
+            <button type="button" id="cancelModalBtn" class="secondary-btn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- Overlay behind modal -->
+    <div class="overlay hidden" id="overlay"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
